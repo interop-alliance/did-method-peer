@@ -1,6 +1,6 @@
 # @interop/did-method-peer Changelog
 
-## 0.1.1 - TBD
+## 0.1.1 - 2026-12-14
 
 ### Fixed
 

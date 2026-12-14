@@ -1,7 +1,7 @@
 {
   "name": "@interop/did-method-peer",
   "description": "A did:peer (numalgo 4) DID method driver for @interop/did-io: long and short form codec, DID document generation and resolution, for the browser, Node.js, and React Native.",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "type": "module",
   "scripts": {
     "build": "pnpm run clear && tsc",
