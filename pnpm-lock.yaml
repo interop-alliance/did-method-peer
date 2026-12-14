@@ -12,11 +12,11 @@ importers:
         specifier: ^6.0.2
         version: 6.0.2
       '@interop/data-integrity-core':
-        specifier: ^8.10.0
-        version: 8.11.0
+        specifier: ^8.14.0
+        version: 8.14.0
       '@interop/did-io':
         specifier: ^4.3.0
-        version: 4.3.0(@interop/data-integrity-core@8.11.0)
+        version: 4.3.0(@interop/data-integrity-core@8.14.0)
       '@interop/x25519-key-agreement-key':
         specifier: ^5.4.3
         version: 5.4.3
@@ -31,8 +31,8 @@ importers:
         specifier: ^10.0.1
         version: 10.0.1(eslint@10.14.0)
       '@interop/ed25519-signature':
-        specifier: ^7.2.5
-        version: 7.2.5(@interop/jsonld-signatures@11.9.0)
+        specifier: ^7.4.0
+        version: 7.4.0(@interop/jsonld-signatures@11.9.0)
       '@interop/ed25519-verification-key':
         specifier: ^8.2.2
         version: 8.2.2
@@ -43,8 +43,8 @@ importers:
         specifier: ^10.1.6
         version: 10.1.6
       '@interop/zcap':
-        specifier: ^11.4.0
-        version: 11.4.0
+        specifier: ^12.3.1
+        version: 12.3.1
       '@playwright/test':
         specifier: ^1.60.0
         version: 1.64.1
@@ -212,8 +212,12 @@ packages:
     resolution: {integrity: sha512-uIZmCWlvndDoor89JvWulKapMFLk/zzpEVPRnUATD+ElF7m7DKF36FpDnzrwkqtdJpiXGffRd3d9Zo69PmNEKg==}
     engines: {node: '>=24.0'}
 
-  '@interop/data-integrity-proof@3.4.8':
-    resolution: {integrity: sha512-4L7WlVxw4D7gQ80RWP40GVlAIq2ptY4qqKH863k3iy+LJAuNnPes8RrVwxzKv0FUEjFI8AdrZ/fdnLD2yoCr5A==}
+  '@interop/data-integrity-core@8.14.0':
+    resolution: {integrity: sha512-APxgtydewONmJi8Xex/RhrN7YUL5gYVFzu+ahy3xrH+ClBa2jjf7ZVzfRzasH4JSP6CJWFhUC86ttrG8HRviYQ==}
+    engines: {node: '>=24.0'}
+
+  '@interop/data-integrity-proof@3.6.0':
+    resolution: {integrity: sha512-N2NkOBmt09Q7XbJY8OrGzwgXEqQKS6keo2tbC1cgWAWZ+oevZ4WFtxWxMqr4U/FakOF6H+7HPsACIpHbI9KMhQ==}
     engines: {node: '>=24.0'}
 
   '@interop/did-io@4.3.0':
@@ -234,8 +238,8 @@ packages:
     resolution: {integrity: sha512-qTNEf251RIz1KkW1TKxH1oty6i8JlOK2+Lw6rAxaeUoAYY+vgRswv6aWn39aDMPyf+eHhzQzQEZlqX/ZSbOCXg==}
     engines: {node: '>=24.0'}
 
-  '@interop/ed25519-signature@7.2.5':
-    resolution: {integrity: sha512-5CMxkBl9iCoV5Zt8qr9R9hLQpU+3ihDe22x71YPzE3FvoJmBkOKyDDTvrWSSvMYJxzxNWAfpO5AA1+LPdEqVMw==}
+  '@interop/ed25519-signature@7.4.0':
+    resolution: {integrity: sha512-0DPpfjB8NMLem6AdRhte/Jl9VGx9aJtmjr3xR470+yFMczLqFC1DasWa+gOIKvNTog39SKsWoJE/Vwl1vaxnnA==}
     engines: {node: '>=24.0'}
     peerDependencies:
       '@interop/jsonld-signatures': ^11.7.1
@@ -276,8 +280,8 @@ packages:
     resolution: {integrity: sha512-B9/nkteXhceT1Psy+0Lwg4R4JzW6TUYDe8AgPIc3nsQKOCdIQ4MjjUPy9/kQ7eTnzW+GR0FcTSKDy6/GQqlwdQ==}
     engines: {node: '>=24.0'}
 
-  '@interop/zcap@11.4.0':
-    resolution: {integrity: sha512-Hhv0hV2xAlY8BWO5IxADi6w3L9qOdcM37R6ATMoicH1K7JO5vDjd96BwZ4SIkx+JSt6EWJjbO5Aejk4SMzJq/w==}
+  '@interop/zcap@12.3.1':
+    resolution: {integrity: sha512-B0EolsaYNg0fEhdTIJ+KUkVcYkUE0ljYZBg4Elgxyu/QGTlMysQ4wvPGHFbrLMrxnEK7YYQIJsLdwaAAZR41DA==}
     engines: {node: '>=24.0'}
 
   '@isaacs/nonrecursive-glob-match@1.0.3':
@@ -311,6 +315,10 @@ packages:
 
   '@noble/hashes@2.4.0':
     resolution: {integrity: sha512-X5XaVWZIBCT7HHZGm5I7ZQXDwLG+bGXuSrMQAW+7Zvl87h1kmc1ZB1VSRJcpUfoUrGQp4Fkoxm5kZ+Ms+aW+eA==}
+    engines: {node: '>= 20.19.0'}
+
+  '@noble/hashes@2.5.0':
+    resolution: {integrity: sha512-SJV8dKyHXdSX3YveupF9LGoP5fzCZVsB0uC9m30zc0b3/K6yElQq4VKAaCnw06yr2/sznoE7FrBBFRVtiUi7nA==}
     engines: {node: '>= 20.19.0'}
 
   '@oxc-project/types@0.156.0':
@@ -1319,16 +1327,25 @@ snapshots:
     dependencies:
       '@scure/base': 2.4.0
 
-  '@interop/data-integrity-proof@3.4.8':
+  '@interop/data-integrity-core@8.14.0':
     dependencies:
-      '@interop/data-integrity-core': 8.11.0
+      '@scure/base': 2.4.0
+
+  '@interop/data-integrity-proof@3.6.0':
+    dependencies:
+      '@interop/data-integrity-core': 8.14.0
       '@interop/jsonld-signatures': 11.9.0
-      '@noble/hashes': 2.4.0
+      '@noble/hashes': 2.5.0
       '@scure/base': 2.4.0
 
   '@interop/did-io@4.3.0(@interop/data-integrity-core@8.11.0)':
     dependencies:
       '@interop/data-integrity-core': 8.11.0
+      '@interop/lru-memoize': 4.0.3
+
+  '@interop/did-io@4.3.0(@interop/data-integrity-core@8.14.0)':
+    dependencies:
+      '@interop/data-integrity-core': 8.14.0
       '@interop/lru-memoize': 4.0.3
 
   '@interop/did-method-key@7.5.1':
@@ -1355,10 +1372,10 @@ snapshots:
       '@interop/data-integrity-core': 8.11.0
       '@scure/base': 2.4.0
 
-  '@interop/ed25519-signature@7.2.5(@interop/jsonld-signatures@11.9.0)':
+  '@interop/ed25519-signature@7.4.0(@interop/jsonld-signatures@11.9.0)':
     dependencies:
-      '@interop/data-integrity-core': 8.11.0
-      '@interop/data-integrity-proof': 3.4.8
+      '@interop/data-integrity-core': 8.14.0
+      '@interop/data-integrity-proof': 3.6.0
       '@interop/ed25519-verification-key': 8.2.2
       '@interop/jsonld': 9.0.3
       canonicalize: 3.0.0
@@ -1434,10 +1451,10 @@ snapshots:
       '@noble/curves': 2.4.0
       '@scure/base': 2.4.0
 
-  '@interop/zcap@11.4.0':
+  '@interop/zcap@12.3.1':
     dependencies:
       '@digitalbazaar/zcap-context': 2.0.1
-      '@interop/data-integrity-core': 8.11.0
+      '@interop/data-integrity-core': 8.14.0
       '@interop/jsonld-signatures': 11.9.0
 
   '@isaacs/nonrecursive-glob-match@1.0.3': {}
@@ -1466,6 +1483,8 @@ snapshots:
   '@noble/ed25519@3.2.0': {}
 
   '@noble/hashes@2.4.0': {}
+
+  '@noble/hashes@2.5.0': {}
 
   '@oxc-project/types@0.156.0': {}
 

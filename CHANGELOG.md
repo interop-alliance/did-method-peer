@@ -1,5 +1,12 @@
 # @interop/did-method-peer Changelog
 
+## 0.1.1 - TBD
+
+### Fixed
+
+- `generate()` now puts a generated X25519 key (for example via `keyType`) under
+  `keyAgreement` only, instead of the signing purposes.
+
 ## 0.1.0 - 2026-11-06
 
 ### Added

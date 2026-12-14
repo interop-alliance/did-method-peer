@@ -203,6 +203,100 @@ describe('DidPeerDriver', () => {
     })
   })
 
+  describe('generate() with an X25519 key agreement suite', () => {
+    // Minimal stand-in for the unpublished X25519KeyAgreementKey2020 shape
+    // (static multibaseHeader and generate({seed})).
+    class X25519Suite extends X25519KeyAgreementKey2020 {
+      static multibaseHeader = 'z6LS'
+      static async generate({
+        seed
+      }: { seed?: Uint8Array } = {}): Promise<any> {
+        const secret = seed ?? crypto.getRandomValues(new Uint8Array(32))
+        return X25519KeyAgreementKey2020.fromRawSecret({
+          secret
+        } as any) as any
+      }
+    }
+    const SIGNING = [
+      'authentication',
+      'assertionMethod',
+      'capabilityDelegation',
+      'capabilityInvocation'
+    ]
+
+    async function setup(generateOptions: Record<string, unknown>) {
+      const didPeer = driver()
+      didPeer.use({ keyPairClass: X25519Suite as any })
+      const result = await didPeer.generate(generateOptions as any)
+      return { didPeer, ...result }
+    }
+
+    it('routes a generated key only to keyAgreement', async () => {
+      const { didDocument, keyPairs, methodFor } = await setup({})
+      const doc = didDocument as any
+      expect(doc.verificationMethod).toHaveLength(1)
+      const method = doc.verificationMethod[0]
+      expect(method.type).toBe('X25519KeyAgreementKey2020')
+      expect(doc.keyAgreement).toEqual([method.id])
+      for (const purpose of SIGNING) {
+        expect(doc[purpose]).toBeUndefined()
+      }
+      expect(keyPairs.size).toBe(1)
+      expect(methodFor({ purpose: 'keyAgreement' }).id).toBe(method.id)
+    })
+
+    it('routes a seeded key via keyType and round-trips', async () => {
+      const didPeer = driver()
+      didPeer.use({ keyPairClass: X25519Suite as any })
+      didPeer.use({ keyPairClass: Ed25519VerificationKey })
+      const seed = new Uint8Array(32).fill(7)
+      const { didDocument } = await didPeer.generate({
+        seed,
+        keyType: X25519Suite as any
+      })
+      const doc = didDocument as any
+      expect(doc.keyAgreement).toHaveLength(1)
+      for (const purpose of SIGNING) {
+        expect(doc[purpose]).toBeUndefined()
+      }
+      // numalgo 4 encodes the input document, so resolution must match
+      const resolved = (await didPeer.get({ did: doc.id })) as any
+      expect(resolved).toEqual(doc)
+      const input = decode({ did: doc.id }) as any
+      expect(input.keyAgreement).toHaveLength(1)
+      for (const purpose of SIGNING) {
+        expect(input[purpose]).toBeUndefined()
+      }
+    })
+
+    it('lets an explicit keyAgreementKeyPair win over a generated key', async () => {
+      const explicit = await X25519Suite.generate()
+      const { didDocument, keyPairs } = await setup({
+        seed: new Uint8Array(32).fill(9),
+        keyType: X25519Suite,
+        keyAgreementKeyPair: explicit
+      })
+      const doc = didDocument as any
+      expect(doc.verificationMethod).toHaveLength(1)
+      expect(doc.keyAgreement).toEqual([doc.verificationMethod[0].id])
+      for (const purpose of SIGNING) {
+        expect(doc[purpose]).toBeUndefined()
+      }
+      expect(keyPairs.size).toBe(1)
+      const [pair] = [...keyPairs.values()] as any[]
+      expect(pair.publicKeyMultibase).toBe(explicit.publicKeyMultibase)
+    })
+
+    it('keeps signing suites on the default purposes', async () => {
+      const { didDocument } = await makeDriver().generate()
+      const doc = didDocument as any
+      for (const purpose of SIGNING) {
+        expect(doc[purpose]).toHaveLength(1)
+      }
+      expect(doc.keyAgreement).toBeUndefined()
+    })
+  })
+
   describe('generate() option conflicts', () => {
     const didPeer = makeDriver()
     it('rejects invalid combinations with TypeError', async () => {

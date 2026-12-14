@@ -339,12 +339,23 @@ export class DidPeerDriver implements DidMethodDriver {
     } else {
       document = { '@context': [DID_CONTEXT_URL] }
       let verificationPair: AbstractKeyPair | undefined
+      let generatedAgreementPair: AbstractKeyPair | undefined
       if (seed !== undefined) {
         verificationPair = await this._generateKeyPair({ seed, keyType })
       } else if (verificationKeyPair) {
         verificationPair = await this._toKeyPair(verificationKeyPair)
       } else if (!verificationMethods && !keyAgreementKeyPair) {
         verificationPair = await this._generateKeyPair({ keyType })
+      }
+      // A generated X25519 key cannot sign, so it is routed to keyAgreement
+      // only (same type check as did:key).
+      if (
+        verificationPair &&
+        !verificationKeyPair &&
+        X25519_TYPES.has(verificationPair.type ?? '')
+      ) {
+        generatedAgreementPair = verificationPair
+        verificationPair = undefined
       }
       if (verificationPair) {
         const { fragment } = await addVerificationMethod({
@@ -356,7 +367,10 @@ export class DidPeerDriver implements DidMethodDriver {
       }
       let agreementPair: AbstractKeyPair | undefined
       if (keyAgreementKeyPair) {
+        // an explicit keyAgreementKeyPair wins over a generated X25519 key
         agreementPair = await this._toKeyPair(keyAgreementKeyPair)
+      } else if (generatedAgreementPair) {
+        agreementPair = generatedAgreementPair
       } else if (verificationPair) {
         agreementPair = this._deriveKeyAgreementKey(verificationPair)
       }
